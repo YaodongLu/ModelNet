@@ -750,8 +750,10 @@ services:
   # API service
   api:
     build:
-      context: ../api
-      dockerfile: Dockerfile
+      # context: ../api
+      context: ..
+
+      dockerfile: api/Dockerfile
     image: langgenius/dify-api:1.14.0-local
     restart: always
     environment:
@@ -803,8 +805,8 @@ services:
   # The Celery worker for processing all queues (dataset, workflow, mail, etc.)
   worker:
     build:
-      context: ../api
-      dockerfile: Dockerfile
+      context: ..
+      dockerfile: api/Dockerfile
     image: langgenius/dify-api:1.14.0-local
     restart: always
     environment:
@@ -854,8 +856,8 @@ services:
   # Celery beat for scheduling periodic tasks.
   worker_beat:
     build:
-      context: ../api
-      dockerfile: Dockerfile
+      context: ..
+      dockerfile: api/Dockerfile
     image: langgenius/dify-api:1.14.0-local
     restart: always
     environment:
@@ -1190,6 +1192,10 @@ services:
       NGINX_PROXY_SEND_TIMEOUT: ${NGINX_PROXY_SEND_TIMEOUT:-3600s}
       NGINX_ENABLE_CERTBOT_CHALLENGE: ${NGINX_ENABLE_CERTBOT_CHALLENGE:-false}
       CERTBOT_DOMAIN: ${CERTBOT_DOMAIN:-}
+    
+      # ====== 新增这一行 ======
+      NGINX_SOCKET_IO_UPSTREAM: ${NGINX_SOCKET_IO_UPSTREAM:-api:5001}
+    
     depends_on:
       - api
       - web
