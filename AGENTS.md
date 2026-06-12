@@ -1,5 +1,9 @@
 # AGENTS.md
 
+## User Information
+
+- GitHub Username: **YaodongLu**
+
 ## Project Overview
 
 Dify is an open-source platform for developing LLM applications with an intuitive interface combining agentic AI workflows, RAG pipelines, agent capabilities, and model management.
